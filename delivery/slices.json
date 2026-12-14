@@ -1,0 +1,29 @@
+{
+  "minimumScore": 8,
+  "slices": [
+    { "id": "workspace-foundation", "title": "Environment and workspace foundation", "dependsOn": [], "checks": ["unit", "database", "e2e"] },
+    { "id": "identity-access", "title": "Identity, invitations and permissions", "dependsOn": ["workspace-foundation"], "checks": ["unit", "database", "e2e"] },
+    { "id": "animal-intake", "title": "Shelter animals, stays and manual intake", "dependsOn": ["identity-access"], "checks": ["unit", "database", "e2e"] },
+    { "id": "rounds-handoff", "title": "Manual rounds, shifts and assignments", "dependsOn": ["animal-intake"], "checks": ["unit", "database", "e2e"] },
+    { "id": "ai-handoff", "title": "Evidence-linked AI handoff", "dependsOn": ["rounds-handoff"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "ai-intake", "title": "Reviewable intake drafts", "dependsOn": ["ai-handoff", "animal-intake"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "procedures-search", "title": "Versioned procedures and scoped search", "dependsOn": ["ai-handoff"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "rescue-inbox", "title": "Rescue intake and dispatch", "dependsOn": ["procedures-search", "ai-intake"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "case-communications", "title": "Case threads and notifications", "dependsOn": ["identity-access"], "checks": ["unit", "database", "e2e"] },
+    { "id": "foster-follow-up", "title": "Foster portal and check-in drafts", "dependsOn": ["ai-handoff", "case-communications"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "adoption-support", "title": "Adoption inquiry, decisions and reviewed briefs", "dependsOn": ["ai-handoff", "case-communications"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "public-community", "title": "Directory, public profiles, owned pets and activity", "dependsOn": ["identity-access"], "checks": ["unit", "database", "e2e"] },
+    { "id": "discharge-care", "title": "Discharge and scoped care records", "dependsOn": ["animal-intake"], "checks": ["unit", "database", "e2e"] },
+    { "id": "lost-found-maps", "title": "Lost and found, maps and reunions", "dependsOn": ["case-communications"], "checks": ["unit", "database", "e2e"] },
+    { "id": "inventory", "title": "Inventory and stock movements", "dependsOn": ["identity-access"], "checks": ["unit", "database", "e2e"] },
+    { "id": "finance", "title": "Campaigns, donations, expenses and reconciliation", "dependsOn": ["identity-access"], "checks": ["unit", "database", "e2e"] },
+    { "id": "operational-reporting", "title": "Operational reports and exports", "dependsOn": ["rounds-handoff", "discharge-care"], "checks": ["unit", "database", "e2e"] },
+    { "id": "policy-hybrid-search", "title": "Optional policy search with embeddings", "dependsOn": ["procedures-search"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "agent-specialists", "title": "Optional records and procedures specialists", "dependsOn": ["ai-handoff", "procedures-search"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "extraction-fine-tune", "title": "Optional controlled fine-tune for extraction", "dependsOn": ["ai-intake"], "checks": ["unit", "e2e", "ai"] },
+    { "id": "rescue-capture-channels", "title": "Optional voice, document or direct-message intake", "dependsOn": ["rescue-inbox"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "lost-found-matching", "title": "Optional ranked lost-pet suggestions", "dependsOn": ["lost-found-maps"], "checks": ["unit", "database", "e2e", "ai"] },
+    { "id": "ai-report-commentary", "title": "Optional read-only report commentary", "dependsOn": ["operational-reporting"], "checks": ["unit", "e2e", "ai"] },
+    { "id": "receipt-extraction", "title": "Optional reviewable receipt field extraction", "dependsOn": ["finance"], "checks": ["unit", "e2e", "ai"] }
+  ]
+}
