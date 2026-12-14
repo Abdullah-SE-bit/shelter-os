@@ -1,0 +1,26 @@
+{
+  "slice": "workspace-foundation",
+  "kind": "implementation",
+  "files": [
+    "frontend/src/app/api/health/route.js",
+    "frontend/src/lib/server/runtime-config.mjs",
+    "frontend/src/middleware.js",
+    "supabase/config.jsonc",
+    "supabase/migrations/20261214000000_workspace_foundation.sql"
+  ],
+  "scenarios": [
+    "One production build serves the existing demo and reports the configuration of a separate workspace process.",
+    "Workspace requests cannot load the demo login or animal fixtures, even when workspace settings are present.",
+    "A missing workspace key returns a non-cacheable unavailable response instead of opening the demo.",
+    "The internal Postgres schema is created by a local migration and denies usage and creation to anonymous and authenticated users."
+  ],
+  "feasibility": {
+    "workflowFit": { "score": 2, "evidence": "Runtime mode and the health endpoint separate the demo and workspace processes." },
+    "dataReadiness": { "score": 1, "evidence": "Local settings and the internal schema are testable. Real tenants and memberships belong to the identity slice." },
+    "implementation": { "score": 2, "evidence": "A single runtime resolver validates the mode, database origin and key class for both entry points." },
+    "verification": { "score": 2, "evidence": "Node tests exercise configuration inputs, pgTAP tests deny internal schema access, and Playwright exercises all three server instances." },
+    "operationalSafety": { "score": 2, "evidence": "Workspace routes fail closed under the server boundary. The default demo still runs with synthetic data and no secrets." }
+  },
+  "rollback": "Redeploy the last compatible release for the public demo. Keep any workspace deployment disabled until the boundary is restored. Leave the empty private schema in place.",
+  "limitations": "No live shelter data, real sign-in, client database connection, or model provider is enabled. Health reports configuration validity rather than database connectivity."
+}

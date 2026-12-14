@@ -6,6 +6,8 @@ frontend/.env*.local
 frontend/playwright-report/
 frontend/test-results/
 .delivery/
+supabase/.temp/
+supabase/.branches/
 **/.env
 **/.env.*
 !**/.env.example
