@@ -1,0 +1,21 @@
+{
+  "slice": "rounds-handoff",
+  "kind": "implementation",
+  "files": [
+    "frontend/src/app/shelter/dashboard/page.jsx",
+    "frontend/src/app/employees/assignments/page.jsx"
+  ],
+  "scenarios": [
+    "A shift lead publishes an owned task and a second staff account acknowledges and completes it.",
+    "A staff account from another shelter receives no private task data."
+  ],
+  "feasibility": {
+    "workflowFit": { "score": 2, "evidence": "The manager and staff complete the same handoff across distinct sessions." },
+    "dataReadiness": { "score": 2, "evidence": "Versioned fixtures cover two sites and both staff assignments." },
+    "implementation": { "score": 2, "evidence": "One transaction writes the handoff, task, and audit record." },
+    "verification": { "score": 2, "evidence": "Unit, database, and browser suites cover normal and denied actions." },
+    "operationalSafety": { "score": 2, "evidence": "Release is site-scoped and earlier assignments survive flag rollback." }
+  },
+  "rollback": "Disable the workspace handoff flag. Leave existing tasks and audit events readable.",
+  "limitations": "Synthetic fixtures only. No measured shelter outcomes."
+}

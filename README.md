@@ -85,6 +85,9 @@ as that role; log out to try another.
 
 ## Run it locally
 
+For development and delivery, see the [implementation plan](docs/IMPLEMENTATION_PLAN.md),
+[delivery runbook](docs/DELIVERY_HARNESS.md), and [agent instructions](AGENTS.md).
+
 ```bash
 git clone https://github.com/Abdullah-SE-bit/shelter-os.git
 cd shelter-os/frontend
@@ -92,7 +95,7 @@ npm install
 npm run dev              # http://localhost:3000
 ```
 
-That's it — no `.env`, no database, no second process to run. Requires Node 20+.
+That's it — no `.env`, no database, no second process to run. Use the Node version in [`.node-version`](.node-version).
 
 ```bash
 npm run build             # production build

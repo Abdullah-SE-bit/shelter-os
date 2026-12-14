@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['.next', 'node_modules']),
+  globalIgnores(['.next', 'node_modules', 'playwright-report', 'test-results']),
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {

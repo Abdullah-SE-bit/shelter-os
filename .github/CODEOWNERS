@@ -1,0 +1,14 @@
+/.github/ @Abdullah-SE-bit
+/AGENTS.md @Abdullah-SE-bit
+/.node-version @Abdullah-SE-bit
+/.gitattributes @Abdullah-SE-bit
+/delivery/ @Abdullah-SE-bit
+/scripts/ci/ @Abdullah-SE-bit
+/scripts/delivery/ @Abdullah-SE-bit
+/frontend/package.json @Abdullah-SE-bit
+/frontend/package-lock.json @Abdullah-SE-bit
+/frontend/eslint.config.js @Abdullah-SE-bit
+/frontend/playwright.config.mjs @Abdullah-SE-bit
+/frontend/tests/ @Abdullah-SE-bit
+/supabase/ @Abdullah-SE-bit
+/evals/ @Abdullah-SE-bit
