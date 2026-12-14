@@ -103,6 +103,17 @@ npm run start              # serve the production build
 npm run lint                # ESLint
 ```
 
+### Local workspace setup
+
+The demo still starts without a database. To work on the workspace foundation, start Docker and run these commands from the repository root.
+
+```bash
+npx --yes supabase@3.6.0 start
+npx --yes supabase@3.6.0 test db
+```
+
+Copy [`frontend/.env.example`](frontend/.env.example) to `frontend/.env.local`, select `workspace` mode, and use the local API URL (`http://127.0.0.1:55321`) and publishable key from `supabase status`. The health endpoint at `/api/health` reports whether the workspace configuration is valid. Workspace pages stay closed until they have real identity and access checks.
+
 ## Folder map
 
 <details>

@@ -157,7 +157,7 @@ function main() {
   const { implemented, byPath } = loadDelivery();
   if (command === 'db-required') {
     const required = [...implemented.values()].some(entry => entry.checks.includes('database'));
-    requireCondition(!required || existsSync(resolve(root, 'supabase/config.toml')),
+    requireCondition(!required || existsSync(resolve(root, 'supabase/config.jsonc')),
       'Implemented database slices require a local Supabase config.');
     console.log(required);
     return;
