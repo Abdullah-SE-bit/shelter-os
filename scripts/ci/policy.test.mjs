@@ -33,11 +33,15 @@ test('branch and protected workflows use pinned actions and read-only access', (
   }
 });
 
-test('the protected gate has pre-merge and post-merge triggers and gates packaging', () => {
+test('the protected gate has pre-merge and post-merge triggers and requires packaging', () => {
   assert.match(workflow, /^  pull_request:/m);
   assert.match(workflow, /^  merge_group:/m);
   assert.match(workflow, /^  push:\n    branches: \[main\]/m);
-  assert.match(workflow, /^    needs: strict$/m);
+  assert.match(workflow, /^    needs: \[validation, delivery\]$/m);
+  assert.match(workflow, /test "\$DELIVERY_RESULT" = success/);
+  assert.match(workflow, /include-hidden-files: true/);
+  assert.match(workflow, /\.delivery\/SHA256SUMS/);
+  assert.doesNotMatch(workflow, /path: \.delivery\//);
   assert.match(workflow, /npm audit --audit-level=high/);
   assert.match(workflow, /npm run test:e2e/);
   assert.match(workflow, /node scripts\/ci\/package\.mjs/);

@@ -22,8 +22,8 @@ env:
   SHELTER_OS_MODE: demo
 
 jobs:
-  strict:
-    name: Strict Gate
+  validation:
+    name: Application and Security Checks
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -113,8 +113,6 @@ jobs:
 
   delivery:
     name: Delivery Artifact
-    needs: strict
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -140,6 +138,25 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: shelter-os-demo-${{ github.sha }}
-          path: .delivery/
+          path: |
+            .delivery/shelter-os-demo-${{ github.sha }}.tar.gz
+            .delivery/SHA256SUMS
+            .delivery/release.json
+          include-hidden-files: true
           if-no-files-found: error
-          retention-days: 30
+          retention-days: ${{ github.event_name == 'push' && 30 || 7 }}
+
+  strict:
+    name: Strict Gate
+    needs: [validation, delivery]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require validation and a verified delivery artifact
+        env:
+          VALIDATION_RESULT: ${{ needs.validation.result }}
+          DELIVERY_RESULT: ${{ needs.delivery.result }}
+        run: |
+          test "$VALIDATION_RESULT" = success
+          test "$DELIVERY_RESULT" = success

@@ -20,8 +20,8 @@ Use this runbook with the [implementation plan](IMPLEMENTATION_PLAN.md) and the 
 | Where | What runs |
 | --- | --- |
 | Feature branch push | Locked npm install, delivery harness tests, lint against the checked-in baseline, and active unit and deterministic AI tests |
-| PR to `main` and merge queue candidate | The stable **Strict Gate** checks the integrated revision, validates changed paths against the delivery evidence, scans Git history for secrets, audits dependencies, validates workflow syntax, runs active database and AI checks, builds Next.js, and runs Playwright on Chromium, Firefox, and mobile Chromium. GitHub dependency review also runs on PRs. |
-| Every push to protected `main` | The same **Strict Gate** runs again. After it passes, **Delivery Artifact** builds and smoke-tests the synthetic public demo in a clean job, packages the runtime, and uploads it with a SHA-256 checksum and a commit manifest. |
+| PR to `main` and merge queue candidate | **Application and Security Checks** tests the integrated revision, checks delivery evidence and dependencies, scans for secrets, validates workflow syntax, builds Next.js, and runs the active unit, database, AI, and browser suites. **Delivery Artifact** separately builds, smoke-tests, packages, and uploads a synthetic demo. The stable **Strict Gate** requires both jobs to pass. |
+| Every push to protected `main` | Both required jobs run again. The demo archive, checksum, and commit manifest are published together and retained for 30 days. |
 
 Main jobs are queued independently by commit. An updated PR cancels its superseded PR run. Main protection requires a PR, successful GitHub Actions status from **Strict Gate**, a current base, and resolved review threads. It disallows force pushes and deletion and has no bypass actors. Workflows use read-only repository access, pinned action SHAs, disabled persisted checkout credentials, and no production secrets. There are no path filters for protected checks, so documentation and infrastructure PRs still report a required check.
 
@@ -99,7 +99,7 @@ The optional GitHub merge queue uses the same status name and `merge_group` even
 
 ## Release artifact and recovery
 
-The post-merge job publishes a versioned demo tarball, `SHA256SUMS`, and `release.json`. It excludes the build cache and private environment files. Extract it into an empty directory using the same operating system and Node major version as the build. Verify the supplied hash, run `npm ci --omit=dev`, and start with `npm run start`. Use the commit in the manifest to trace the bundle to the main checks.
+The delivery job publishes a versioned demo tarball, `SHA256SUMS`, and `release.json`. Only those three files are uploaded. The tarball excludes the build cache and private environment files. Extract it into an empty directory using the same operating system and Node major version as the build. Verify the supplied hash, run `npm ci --omit=dev`, and start with `npm run start`. Use the commit in the manifest to trace the bundle to the matching checks.
 
 This repository currently has no approved production deployment target. The workflow delivers a reviewed artifact for each successful main commit. A future hosting workflow should consume a verified artifact through a protected environment with its own credentials and preflight checks. Use a separate workspace build for private shelter data and disable any host-side automatic deploy that bypasses the required GitHub gate.
 
