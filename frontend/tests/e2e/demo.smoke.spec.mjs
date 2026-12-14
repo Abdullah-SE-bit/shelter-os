@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
 const roles = [
-  ['super-admin', '/dashboard', 'Super Dashboard'],
-  ['shelter-admin', '/shelter/dashboard', 'Happy Paws Shelter'],
-  ['employee', '/employees/assignments', 'My assignments'],
-  ['customer', '/pets', 'All animals'],
+  ['super-admin', '/dashboard', 'Super Dashboard', 'Users'],
+  ['shelter-admin', '/shelter/dashboard', 'Happy Paws Shelter', 'Employees'],
+  ['employee', '/employees/assignments', 'My assignments', 'Assignments'],
+  ['customer', '/pets', 'All animals', 'My Pets'],
 ];
 
 test.beforeEach(async ({ context, baseURL }) => {
@@ -16,16 +16,18 @@ test.beforeEach(async ({ context, baseURL }) => {
     route => route.abort());
 });
 
-for (const [role, destination, heading] of roles) {
+for (const [role, destination, heading, menuItem] of roles) {
   test(`${role} signs in and reloads the role home`, async ({ page }) => {
-    await page.goto('/login');
+    await page.goto('/login', { waitUntil: 'domcontentloaded' });
     await page.getByLabel('Email address').fill(role);
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${destination}$`));
     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
-    await page.reload();
+    await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    await expect(page.getByRole('dialog').getByRole('link', { name: menuItem, exact: true })).toBeVisible();
   });
 }
 
